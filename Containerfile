@@ -15,7 +15,7 @@ RUN npm run build
 
 # Build stage - Red Hat Hardened Go builder
 # Pin to Go 1.27 stream tag + SHA256 digest (Go 1.27.0, resolves to `latest`)
-FROM registry.access.redhat.com/hi/go:1.27@sha256:59cb66f4271f15509f4d3ae13f6e88837edc70411082e866198f9d5cbcdcc66c AS builder
+FROM registry.access.redhat.com/hi/go:1.27@sha256:f7b3333555059fbaa09219283fcd91deffc958d8c249916f7e00c2b309f2c731 AS builder
 
 WORKDIR /src
 
@@ -35,7 +35,7 @@ RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /tmp/fw-app ./cmd/server
 
 # Runtime stage - Red Hat Hardened static (for CGO_ENABLED=0 binaries)
 # Pinned to SHA256 digest of the floating `latest` tag
-FROM registry.access.redhat.com/hi/static:latest@sha256:85fafe17d51d330089d4f39a9716bcc0eacfbda0c15ecb39f669cbfcd815ff8b
+FROM registry.access.redhat.com/hi/static:latest@sha256:695d6cfa709e0ffd52d0917a984f5196bef0c08014b514b564b5620174668194
 
 # Metadata
 LABEL org.opencontainers.image.title="Flight Wall Application"
